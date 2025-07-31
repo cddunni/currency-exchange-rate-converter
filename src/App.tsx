@@ -12,11 +12,11 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [amount, setAmount] = useState(1);
   const [currency, setCurrency] = useState("USD");
-  const handleChange = (e: any) => {
-    setAmount(e.target.value);
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(Number(e.target.value));
   };
   const [exchangeRates, setExchangeRates] = useState(null);
-  console.log(exchangeRates);
+
   const [allExchangeRates, setAllExchangRates] = useState<ExchangeRateType[]>([]);
 
   const fetchRates = async () => {
@@ -24,7 +24,6 @@ function App() {
     try {
       const response = await fetch(`${exchangeRateApi}`);
       const data = await response.json();
-      console.log(response);
 
       if (response.ok) {
         setExchangeRates(data.exchangeRates);
@@ -41,8 +40,6 @@ function App() {
     }
   };
 
-console.log(allExchangeRates)
-
   useEffect(() => {
     const handler = setInterval(() => {
       fetchRates();
@@ -54,11 +51,10 @@ console.log(allExchangeRates)
   const newCurrencyAmount = exchangeRates ? exchangeRates?.[currency] * amount : 0
 
   const exchangeRateDifference = () => {
-    const lastExchangeRate = allExchangeRates[allExchangeRates.length - 2]
-    console.log(lastExchangeRate)
-  }
+    if (allExchangeRates.length < 2) return null;
 
-  console.log(exchangeRateDifference())
+    const lastExchangeRate = allExchangeRates[allExchangeRates.length - 2]
+  }
 
   return (
     <div>
